@@ -1,0 +1,67 @@
+<!--Kari Howey 12/13/26 This is the categoies page which controls the seed categories on the site-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minnesota native and heritage seeds.">
+  <title>Seed Categories | Minnesota Wild &amp; Heritage Seed Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-home">Home</span>
+          <span class="brand-sprout">✿</span>
+        </span>
+        <span>MN Wild and<br>Heritage Seed Store</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="learn.html">Learn</a>
+        <a class="active" href="categories.html">Seed Categories</a>
+        <a href="search.html">Seed Search</a>
+      </nav>
+      <a class="cart-link" href="cart.html" aria-label="Shopping cart">🛒 <span class="cart-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Browse the collection</span>
+        <h1 class="page-title">Seed Categories</h1>
+        <p>Choose from the current seed collections shown below.</p>
+      </div>
+    </section>
+<!--New categories can be added here-->
+    <section class="content">
+      <div class="container">
+        <div class="category-grid">
+          <a id="grasses" class="category-card" href="search.html?q=grasses"><img src="images/category-grasses.jpg" alt="Grasses and sedges"><div><h3>Grasses and Sedges</h3><p>Browse native grasses and sedges.</p></div></a>
+          <a id="monarch" class="category-card" href="search.html?q=monarch"><img src="images/category-monarch.jpg" alt="Monarch favorites"><div><h3>Monarch Favorites</h3><p>Explore pollinator-friendly selections.</p></div></a>
+          <a id="heirloom" class="category-card" href="search.html?q=heirloom"><img src="images/category-heirloom.jpg" alt="Heirloom seeds"><div><h3>Heirloom Seeds</h3><p>Browse heritage-inspired garden seeds.</p></div></a>
+          <a id="sun" class="category-card" href="search.html?q=sun"><img src="images/category-sun.jpg" alt="Natives for sun"><div><h3>Natives for Sun</h3><p>Find flowers for sunny garden spaces.</p></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Minnesota Wild &amp; Heritage Seed Store</strong>
+        <p class="footer-small">Static catalog &amp; cart prototype — southwestern Minnesota.</p>
+      </div>
+      <div>
+        <a href="about.html">About Us</a> &nbsp;·&nbsp; <a href="learn.html">Learn</a> &nbsp;·&nbsp; <a href="contact.html">Contact Us</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!--Kari Howey 12/13/26 This is the checkout for the cart. Order form is generated with cart info, 
+filled out by customer (with errors if name or email not given) then completed order form can generated 
+which can then be sent via email or printed out for mailing.-->
+by the customer to business sales email-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minnesota native and heritage seeds.">
+  <title>Order Request | Minnesota Wild &amp; Heritage Seed Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-home">Home</span>
+          <span class="brand-sprout">✿</span>
+        </span>
+        <span>MN Wild and<br>Heritage Seed Store</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="learn.html">Learn</a>
+        <a href="categories.html">Seed Categories</a>
+        <a href="search.html">Seed Search</a>
+      </nav>
+      <a class="cart-link" href="cart.html" aria-label="Shopping cart">🛒 <span class="cart-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Order request</span>
+        <h1 class="page-title">Seed Order Form</h1>
+        <p>Submit your seed packet selections to generate a complete order summary.</p>
+      </div>
+    </section>
+<!--Details of customer oder form can be augmented here. Only for testing; use fake names and places. Order form will be delivered by email so information can be viewed in browser.
+This can be secured in the future by connecting to OpenCart which will handle order details more securely.-->
+    <section class="content">
+      <div class="container">
+        <div class="checkout-layout" data-checkout-layout>
+          <form class="order-box" data-order-form>
+            <h3>Customer &amp; Delivery Details</h3>
+            <input type="hidden" name="order_items" data-order-items-field>
+            <input type="hidden" name="order_subtotal" data-order-subtotal-field>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="customer_name">Full Name *</label>
+                <input id="customer_name" name="customer_name" type="text" required placeholder="Jane Doe">
+              </div>
+              <div class="field">
+                <label for="customer_email">Email Address *</label>
+                <input id="customer_email" name="customer_email" type="email" required placeholder="jane@example.com">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="customer_phone">Phone (optional)</label>
+                <input id="customer_phone" name="customer_phone" type="tel" placeholder="(507) 555-0199">
+              </div>
+              <div class="field">
+                <label for="delivery_method">Delivery Preference</label>
+                <select id="delivery_method" name="delivery_method">
+                  <option value="USPS Packet Shipping">USPS Packet Shipping</option>
+                  <option value="Local Southwestern MN Pickup">Local Southwestern MN Pickup</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="shipping_address">Shipping / Mailing Address</label>
+              <textarea id="shipping_address" name="shipping_address" rows="3" placeholder="Street address, city, state, ZIP"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="order_notes">Order Notes (optional)</label>
+              <textarea id="order_notes" name="order_notes" rows="2" placeholder="Planting timeline, questions, or substitution preferences"></textarea>
+            </div>
+<!--Cart sum set to zero after order form submitted-->
+            <label class="checkbox-row" for="clear_cart">
+              <input id="clear_cart" name="clear_cart" type="checkbox" checked>
+              <span>Clear my shopping cart after generating this order request</span>
+            </label>
+
+            <div class="action-row">
+              <button class="btn" type="submit">Generate Order Request</button>
+              <a class="btn outline" href="cart.html">Edit Cart</a>
+            </div>
+          </form>
+
+          <div data-checkout-summary></div>
+        </div>
+<!--Order will be sent via user's email; assuming that they have an email client set up on thier machine that they ordered from -->
+        <div class="order-box" data-order-confirmation hidden aria-live="polite">
+          <span class="badge">Order Request Ready</span>
+          <h2 style="margin:8px 0 6px;color:var(--forest);font-family:Georgia,serif;">Thank you for your seed request!</h2>
+          <p data-cart-cleared-note class="footer-small"></p>
+          <p>Copy your formatted order summary below or open it in your email app to send:</p>
+          <textarea class="summary-textarea" readonly data-order-summary-text aria-label="Generated order summary"></textarea>
+          <div class="action-row">
+            <button class="btn" type="button" data-copy-order>Copy Order Summary</button>
+            <a class="btn secondary" data-mailto-order href="mailto:">Send via Email App</a>
+            <button class="btn outline" type="button" data-new-order>Create Another Request</button>
+            <a class="btn outline" href="search.html">Continue Browsing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Minnesota Wild &amp; Heritage Seed Store</strong>
+        <p class="footer-small">Static catalog &amp; cart prototype — southwestern Minnesota.</p>
+      </div>
+      <div>
+        <a href="about.html">About Us</a> &nbsp;·&nbsp; <a href="learn.html">Learn</a> &nbsp;·&nbsp; <a href="contact.html">Contact Us</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
