@@ -1,8 +1,8 @@
-<!--Kari Howey 12/13/26/ This is the javascript file used with the website.-->
+//Kari Howey 12/13/26/ This is the javascript file used with the website
 const STORAGE_KEY = "mn_seed_cart_v1";
 const COOKIE_KEY = "mn_seed_cart_v1";
 const WINDOW_NAME_PREFIX = "MN_SEED_CART:";
-<!--Catalog items can be edited here-->
+//Catalog items can be edited here
 const CATALOG = [
   {
     id: "butterfly-milkweed",
@@ -53,11 +53,11 @@ const CATALOG = [
     description: "Fast-establishing cool-season native grass for erosion control and prairie texture."
   }
 ];
-<!--Currency can be formatted here-->
+//Currency can be formatted here
 function formatMoney(amount) {
   return `$${Number(amount || 0).toFixed(2)}`;
 }
-<!--Cart funtions-->
+//Cart funtions
 function parseCartArray(raw) {
   if (!raw) return [];
   try {
@@ -317,7 +317,7 @@ function renderCartPage() {
   if (totalEl) totalEl.textContent = formatMoney(subtotal);
   if (summary) summary.hidden = false;
 }
-<!--Order form generation-->
+//Order form generation
 function formatOrderText(rows, subtotal, customer) {
   const itemLines = rows.length
     ? rows.map(
@@ -352,7 +352,7 @@ function renderCheckoutSummaryBox() {
   if (!summaryContainer) return;
 
   const { rows, subtotal } = getCartDetails();
-<!--Empty Cart test-->
+//Empty Cart test
   if (rows.length === 0) {
     summaryContainer.innerHTML = `
       <div class="order-box">
@@ -387,7 +387,7 @@ function renderCheckoutSummaryBox() {
     subtotalPayloadInput.value = formatMoney(subtotal);
   }
 }
-<!--Checkout-->
+//Checkout functions
 function setupCheckoutPage() {
   const form = document.querySelector("[data-order-form]");
   const confirmationBox = document.querySelector("[data-order-confirmation]");
